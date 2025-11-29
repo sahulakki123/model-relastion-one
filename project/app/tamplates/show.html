@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student & University Roll Data</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 40px;
+        }
+        table, th, td {
+            border: 1px solid black;
+        }
+        th {
+            background: #f2f2f2;
+        }
+        th, td {
+            padding: 8px;
+            text-align: left;
+        }
+        h2 {
+            text-align: center;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Student Table</h2>
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Mobile</th>
+            <th>Father Name</th>
+            <th>Email</th>
+            <th>Course</th>
+            <th>roll_no </th>
+            <th>allotted_date</th>
+
+        </tr>
+
+        {% for s in data1 %}
+        <tr>
+            <td>{{ s.name }}</td>
+            <td>{{ s.mobile }}</td>
+            <td>{{ s.father_name }}</td>
+            <td>{{ s.email }}</td>
+            <td>{{ s.course }}</td>
+            <td>{{i.student.roll_no }}</td>
+            <td>{{i.student.allotted_date}}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+
+    <h2>University Roll Table</h2>
+    <table>
+        <tr>
+            <th>Student Name</th>
+            <th>Mobile</th>
+            <th>Father Name</th>
+            <th>Email</th>
+            <th>Course</th>
+            <th>University Roll</th>
+            <th>Allotted Date</th>
+        </tr>
+
+        {% for u in data2 %}
+        <tr>
+            <td>{{ u.student.name }}</td>
+            <td>{{ u.student.mobile }}</td>
+            <td>{{ u.student.father_name }}</td>
+            <td>{{ u.student.email }}</td>
+            <td>{{ u.student.course }}</td>
+            <td>{{ u.roll_no }}</td>
+            <td>{{ u.allotted_date }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>
