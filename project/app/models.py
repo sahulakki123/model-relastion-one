@@ -29,4 +29,11 @@ class UniversityRoll(models.Model):
 class Employee(models.Model):
     e_name=models.CharField(max_length=50)
     e_email=models.EmailField()
-    e_branch=models.ForeignKey(Branch,on_delete=models.CASCADE,related_name='e_branch')
+    # e_branch=models.ForeignKey(Branch,on_delete=models.CASCADE,related_name='e_branch')
+    
+class Student1(models.Model):
+    stu_name=models.CharField(max_length=50)
+    
+class Course(models.Model):
+    c_name=models.CharField(max_length=50)
+    s_name=models.ManyToManyField(Student1)
